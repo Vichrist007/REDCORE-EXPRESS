@@ -4,12 +4,13 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
 import { CookieConsent } from "@/components/cookie-consent";
@@ -17,6 +18,8 @@ import { NotFoundPage } from "@/components/not-found-page";
 import appCss from "../styles.css?url";
 import { localeOf, t } from "@/lib/i18n";
 import "@/lib/translations";
+
+const usePreloaderLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 function NotFoundComponent() {
   return <NotFoundPage fullScreen />;
@@ -129,6 +132,54 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <CookieConsent />
+      <RoutePreloader />
     </QueryClientProvider>
+  );
+}
+
+function RoutePreloader() {
+  const isLoading = useRouterState({ select: (state) => state.isLoading });
+  const pathname = useLocation().pathname;
+  const locale = localeOf(pathname.split("/")[1] || "fr");
+  const [visible, setVisible] = useState(true);
+  const visibleSince = useRef(Date.now());
+
+  usePreloaderLayoutEffect(() => {
+    visibleSince.current = Date.now();
+    setVisible(true);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (isLoading) {
+      visibleSince.current = Date.now();
+      setVisible(true);
+      return;
+    }
+
+    const remaining = Math.max(0, 1200 - (Date.now() - visibleSince.current));
+    const timeout = window.setTimeout(() => setVisible(false), remaining);
+    return () => window.clearTimeout(timeout);
+  }, [isLoading, pathname]);
+
+  if (!visible) return null;
+
+  return (
+    <div className="page-preloader" role="status" aria-live="polite">
+      <div className="page-preloader-card">
+        <div className="page-preloader-brand">
+          <span className="page-preloader-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <path d="M5 8h23l7 8-7 8H15l-4 8H2l9-17h14l3-3H8z" fill="currentColor" />
+            </svg>
+          </span>
+          <span className="page-preloader-name">
+            <strong>REDCORE</strong>
+            <span>EXPRESS</span>
+          </span>
+        </div>
+        <span className="page-preloader-spinner" aria-hidden="true" />
+        <span className="page-preloader-message">{t(locale, "loading")}</span>
+      </div>
+    </div>
   );
 }

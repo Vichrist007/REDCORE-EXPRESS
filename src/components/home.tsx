@@ -48,7 +48,11 @@ export function TrackingInput({ locale }: { locale: Locale }) {
       className="tracking-form"
       onSubmit={(e) => {
         e.preventDefault();
-        navigate({ to: "/$locale/suivre-mon-colis", params: { locale }, search: { code } });
+        if (locale === "fr") {
+          navigate({ to: "/suivre-mon-colis", search: { code } });
+        } else {
+          navigate({ to: "/$locale/suivre-mon-colis", params: { locale }, search: { code } });
+        }
       }}
     >
       <Package size={22} />
@@ -96,13 +100,20 @@ export function ServiceCards({ locale, detailed = false }: { locale: Locale; det
                   </li>
                 </ul>
               )}
-              <Link
-                to={detailed ? "/$locale/demander-un-devis" : "/$locale/services"}
-                params={{ locale }}
-              >
-                {t(locale, detailed ? "quote" : "details")}
-                <ArrowUpRight size={18} />
-              </Link>
+              {locale === "fr" ? (
+                <Link to={detailed ? "/demander-un-devis" : "/services"}>
+                  {t(locale, detailed ? "quote" : "details")}
+                  <ArrowUpRight size={18} />
+                </Link>
+              ) : (
+                <Link
+                  to={detailed ? "/$locale/demander-un-devis" : "/$locale/services"}
+                  params={{ locale }}
+                >
+                  {t(locale, detailed ? "quote" : "details")}
+                  <ArrowUpRight size={18} />
+                </Link>
+              )}
             </div>
           </article>
         );
@@ -126,19 +137,28 @@ export function FreightCards({ locale }: { locale: Locale }) {
     <div className="freight-grid">
       {keys.map((k, i) => {
         const Icon = icons[i] ?? Package;
-        return (
-          <Link
-            key={k}
-            to="/$locale/services/$service"
-            params={{ locale, service: k }}
-            className="freight-card"
-          >
+        const content = (
+          <>
             <img src={cargoImages[k]} alt={t(locale, k)} loading="lazy" width={512} height={512} />
             <div className="freight-card-content">
               <Icon size={29} />
               <h3>{t(locale, k)}</h3>
               <ArrowUpRight size={18} />
             </div>
+          </>
+        );
+        return locale === "fr" ? (
+          <Link key={k} to="/services/$service" params={{ service: k }} className="freight-card">
+            {content}
+          </Link>
+        ) : (
+          <Link
+            key={k}
+            to="/$locale/services/$service"
+            params={{ locale, service: k }}
+            className="freight-card"
+          >
+            {content}
           </Link>
         );
       })}
@@ -172,18 +192,37 @@ export function Home({ locale }: { locale: Locale }) {
           </h1>
           <p>{t(locale, "intro")}</p>
           <div className="hero-buttons">
-            <Link className="button primary" to="/$locale/demander-un-devis" params={{ locale }}>
-              {t(locale, "quote")}
-              <ArrowUpRight size={19} />
-            </Link>
-            <Link
-              className="button outline-light"
-              to="/$locale/suivre-mon-colis"
-              params={{ locale }}
-            >
-              <Package size={18} />
-              {t(locale, "trackMine")}
-            </Link>
+            {locale === "fr" ? (
+              <>
+                <Link className="button primary" to="/demander-un-devis">
+                  {t(locale, "quote")}
+                  <ArrowUpRight size={19} />
+                </Link>
+                <Link className="button outline-light" to="/suivre-mon-colis">
+                  <Package size={18} />
+                  {t(locale, "trackMine")}
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link
+                  className="button primary"
+                  to="/$locale/demander-un-devis"
+                  params={{ locale }}
+                >
+                  {t(locale, "quote")}
+                  <ArrowUpRight size={19} />
+                </Link>
+                <Link
+                  className="button outline-light"
+                  to="/$locale/suivre-mon-colis"
+                  params={{ locale }}
+                >
+                  <Package size={18} />
+                  {t(locale, "trackMine")}
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </section>
@@ -229,10 +268,17 @@ export function Home({ locale }: { locale: Locale }) {
         </div>
         <ServiceCards locale={locale} />
         <div className="center-link">
-          <Link to="/$locale/services" params={{ locale }}>
-            {t(locale, "allSolutions")}
-            <ArrowRight size={18} />
-          </Link>
+          {locale === "fr" ? (
+            <Link to="/services">
+              {t(locale, "allSolutions")}
+              <ArrowRight size={18} />
+            </Link>
+          ) : (
+            <Link to="/$locale/services" params={{ locale }}>
+              {t(locale, "allSolutions")}
+              <ArrowRight size={18} />
+            </Link>
+          )}
         </div>
       </section>
       <section className="section freight-section">
@@ -248,10 +294,17 @@ export function Home({ locale }: { locale: Locale }) {
           <span className="eyebrow">{t(locale, "difference")}</span>
           <h2>{t(locale, "why")}</h2>
           <p>{t(locale, "whyDesc")}</p>
-          <Link className="text-link" to="/$locale/a-propos" params={{ locale }}>
-            {t(locale, "about")}
-            <ArrowRight size={18} />
-          </Link>
+          {locale === "fr" ? (
+            <Link className="text-link" to="/a-propos">
+              {t(locale, "about")}
+              <ArrowRight size={18} />
+            </Link>
+          ) : (
+            <Link className="text-link" to="/$locale/a-propos" params={{ locale }}>
+              {t(locale, "about")}
+              <ArrowRight size={18} />
+            </Link>
+          )}
         </div>
         <div className="why-list">
           {(
@@ -280,10 +333,17 @@ export function Home({ locale }: { locale: Locale }) {
             <h2>{t(locale, "coverage")}</h2>
             <p>{t(locale, "coverageDesc")}</p>
             <small>{t(locale, "coverageNote")}</small>
-            <Link to="/$locale/demander-un-devis" params={{ locale }} className="button primary">
-              {t(locale, "getQuote")}
-              <ArrowUpRight size={18} />
-            </Link>
+            {locale === "fr" ? (
+              <Link to="/demander-un-devis" className="button primary">
+                {t(locale, "getQuote")}
+                <ArrowUpRight size={18} />
+              </Link>
+            ) : (
+              <Link to="/$locale/demander-un-devis" params={{ locale }} className="button primary">
+                {t(locale, "getQuote")}
+                <ArrowUpRight size={18} />
+              </Link>
+            )}
           </div>
           <ClientOnly
             fallback={
@@ -322,10 +382,17 @@ export function Home({ locale }: { locale: Locale }) {
           <div>
             <span className="eyebrow">{t(locale, "faq")}</span>
             <h2>{t(locale, "faqTitle")}</h2>
-            <Link className="text-link" to="/$locale/contact" params={{ locale }}>
-              {t(locale, "contact")}
-              <ArrowUpRight size={18} />
-            </Link>
+            {locale === "fr" ? (
+              <Link className="text-link" to="/contact">
+                {t(locale, "contact")}
+                <ArrowUpRight size={18} />
+              </Link>
+            ) : (
+              <Link className="text-link" to="/$locale/contact" params={{ locale }}>
+                {t(locale, "contact")}
+                <ArrowUpRight size={18} />
+              </Link>
+            )}
           </div>
           <div>
             {([1, 2, 3, 4, 5] as const).map((n) => (

@@ -2,7 +2,16 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
-import { ArrowUpRight, CheckCircle, MapPin, Mail, Phone, Clock } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  CheckCircle,
+  Clock,
+  Mail,
+  MapPin,
+  MessageSquareText,
+  Phone,
+} from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -15,7 +24,7 @@ import { getContactInfo, type ContactSettings } from "@/lib/contact-info";
 import { categories } from "@/lib/platform";
 import { getEnquiryChallenge, submitEnquiry } from "@/lib/enquiries.functions";
 import { FinalCTA, useLocale } from "./site-shell";
-import { ServiceCards, FreightCards, modeImages } from "./home";
+import { cargoImages, ServiceCards, FreightCards, modeImages } from "./home";
 export function PageBanner({
   locale,
   title,
@@ -307,15 +316,22 @@ export function AboutPage({ locale }: { locale: Locale }) {
             <span className="eyebrow">{t(locale, "tagline")}</span>
             <h2>{t(locale, "partner")}</h2>
             <p className="section-desc">{t(locale, "aboutDesc")}</p>
-            <Link
-              className="button primary"
-              to="/$locale/demander-un-devis"
-              params={{ locale }}
-              style={{ marginTop: 25 }}
-            >
-              {t(locale, "quote")}
-              <ArrowUpRight size={18} />
-            </Link>
+            {locale === "fr" ? (
+              <Link className="button primary" to="/demander-un-devis" style={{ marginTop: 25 }}>
+                {t(locale, "quote")}
+                <ArrowUpRight size={18} />
+              </Link>
+            ) : (
+              <Link
+                className="button primary"
+                to="/$locale/demander-un-devis"
+                params={{ locale }}
+                style={{ marginTop: 25 }}
+              >
+                {t(locale, "quote")}
+                <ArrowUpRight size={18} />
+              </Link>
+            )}
           </div>
           <img
             className="about-image"
@@ -333,6 +349,107 @@ export function AboutPage({ locale }: { locale: Locale }) {
               <p>{t(locale, `${k}Desc`)}</p>
             </div>
           ))}
+        </div>
+      </section>
+      <FinalCTA />
+    </>
+  );
+}
+
+export function ReviewsPage({ locale }: { locale: Locale }) {
+  return (
+    <>
+      <PageBanner locale={locale} title="reviewsTitle" description="reviewsDesc" />
+      <section className="section container reviews-section">
+        <div className="reviews-grid">
+          {(
+            [
+              ["reviewPositiveLabel", "reviewPositiveText"],
+              ["reviewConstructiveLabel", "reviewConstructiveText"],
+              ["reviewBalancedLabel", "reviewBalancedText"],
+              ["reviewCommunicationLabel", "reviewCommunicationText"],
+              ["reviewQuoteLabel", "reviewQuoteText"],
+              ["reviewPickupLabel", "reviewPickupText"],
+              ["reviewTrackingLabel", "reviewTrackingText"],
+              ["reviewProfessionalismLabel", "reviewProfessionalismText"],
+              ["reviewRecommendationLabel", "reviewRecommendationText"],
+            ] as const
+          ).map(([label, text]) => (
+            <article className="review-card" key={label}>
+              <div className="review-card-label">
+                <MessageSquareText size={18} aria-hidden="true" />
+                <h2>{t(locale, label)}</h2>
+              </div>
+              <p>{t(locale, text)}</p>
+            </article>
+          ))}
+        </div>
+        <div className="reviews-contact">
+          {locale === "fr" ? (
+            <Link className="button primary" to="/contact">
+              {t(locale, "reviewsContactCta")}
+              <ArrowUpRight size={18} />
+            </Link>
+          ) : (
+            <Link className="button primary" to="/$locale/contact" params={{ locale }}>
+              {t(locale, "reviewsContactCta")}
+              <ArrowUpRight size={18} />
+            </Link>
+          )}
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function ServiceDetailPage({
+  locale,
+  service,
+}: {
+  locale: Locale;
+  service: keyof typeof cargoImages;
+}) {
+  return (
+    <>
+      <PageBanner locale={locale} title={service} description="freightDesc" />
+      <section className="section container page-columns">
+        <img
+          src={cargoImages[service]}
+          alt={t(locale, service)}
+          className="about-image"
+          width={512}
+          height={512}
+          fetchPriority="high"
+        />
+        <div>
+          <span className="eyebrow">REDCORE EXPRESS</span>
+          <h2>{t(locale, service)}</h2>
+          <p className="section-desc">{t(locale, "freightDesc")}</p>
+          <ul className="service-features service-detail-features">
+            {(["secure", "personal", "multimodal"] as const).map((key) => (
+              <li key={key}>
+                <Check size={16} aria-hidden="true" />
+                <span>{t(locale, key)}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="section-desc">{t(locale, "coverageNote")}</p>
+          {locale === "fr" ? (
+            <Link className="button primary" style={{ marginTop: 25 }} to="/demander-un-devis">
+              {t(locale, "quote")}
+              <ArrowUpRight size={18} />
+            </Link>
+          ) : (
+            <Link
+              className="button primary"
+              style={{ marginTop: 25 }}
+              to="/$locale/demander-un-devis"
+              params={{ locale }}
+            >
+              {t(locale, "quote")}
+              <ArrowUpRight size={18} />
+            </Link>
+          )}
         </div>
       </section>
       <FinalCTA />

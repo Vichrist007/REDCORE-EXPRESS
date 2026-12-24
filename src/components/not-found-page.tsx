@@ -21,13 +21,31 @@ export function NotFoundPage({ fullScreen = false }: { fullScreen?: boolean }) {
           <h1 id="not-found-title">{t(locale, "notFoundTitle")}</h1>
           <p className="not-found-description">{t(locale, "notFoundDescription")}</p>
           <div className="not-found-actions">
-            <Link to="/$locale" params={{ locale }} className="button primary">
-              {t(locale, "goHome")}
-              <ArrowRight size={18} aria-hidden="true" />
-            </Link>
-            <Link to="/$locale/services" params={{ locale }} className="button not-found-secondary">
-              {t(locale, "services")}
-            </Link>
+            {locale === "fr" ? (
+              <>
+                <Link to="/" className="button primary">
+                  {t(locale, "goHome")}
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+                <Link to="/services" className="button not-found-secondary">
+                  {t(locale, "services")}
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link to="/$locale" params={{ locale }} className="button primary">
+                  {t(locale, "goHome")}
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/$locale/services"
+                  params={{ locale }}
+                  className="button not-found-secondary"
+                >
+                  {t(locale, "services")}
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </section>

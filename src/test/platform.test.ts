@@ -281,8 +281,8 @@ describe("REDCORE business rules", () => {
   it("generates cryptographically random tracking codes", () => {
     const first = generateTrackingCode();
     const second = generateTrackingCode();
-    expect(first).toMatch(/^RVX-\d{4}-[A-F0-9]{32}$/);
-    expect(second).toMatch(/^RVX-\d{4}-[A-F0-9]{32}$/);
+    expect(first).toMatch(/^RVX-\d{4}-[A-F0-9]{30}$/);
+    expect(second).toMatch(/^RVX-\d{4}-[A-F0-9]{30}$/);
     expect(first).not.toBe(second);
   });
 });

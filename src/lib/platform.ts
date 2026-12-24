@@ -67,7 +67,7 @@ export const trackingSchema = z
   .transform((v) => v.toUpperCase());
 
 export function generateTrackingCode(): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  const bytes = crypto.getRandomValues(new Uint8Array(15));
   const random = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0"))
     .join("")
     .toUpperCase();

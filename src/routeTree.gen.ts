@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LocaleRouteImport } from './routes/$locale'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
+import { Route as FrenchRouteImport } from './routes/_french'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -23,8 +24,18 @@ import { Route as LocaleContactRouteImport } from './routes/$locale.contact'
 import { Route as LocaleDemanderUnDevisRouteImport } from './routes/$locale.demander-un-devis'
 import { Route as LocaleServicesRouteImport } from './routes/$locale.services'
 import { Route as LocaleSuivreMonColisRouteImport } from './routes/$locale.suivre-mon-colis'
+import { Route as FrenchAProposRouteImport } from './routes/_french.a-propos'
+import { Route as FrenchAvisRouteImport } from './routes/_french.avis'
+import { Route as FrenchContactRouteImport } from './routes/_french.contact'
+import { Route as FrenchCookiesRouteImport } from './routes/_french.cookies'
+import { Route as FrenchDemanderUnDevisRouteImport } from './routes/_french.demander-un-devis'
+import { Route as FrenchPrivacyRouteImport } from './routes/_french.privacy'
+import { Route as FrenchServicesRouteImport } from './routes/_french.services'
+import { Route as FrenchSuivreMonColisRouteImport } from './routes/_french.suivre-mon-colis'
+import { Route as FrenchTermsRouteImport } from './routes/_french.terms'
 import { Route as LocaleServicesServiceRouteImport } from './routes/$locale.services_.$service'
 import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authenticated/admin.dashboard'
+import { Route as FrenchServicesServiceRouteImport } from './routes/_french.services.$service'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -38,6 +49,10 @@ const LocaleRoute = LocaleRouteImport.update({
 } as any)
 const AuthenticatedRoute = AuthenticatedRouteImport.update({
   id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrenchRoute = FrenchRouteImport.update({
+  id: '/_french',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -95,6 +110,51 @@ const LocaleSuivreMonColisRoute = LocaleSuivreMonColisRouteImport.update({
   path: '/suivre-mon-colis',
   getParentRoute: () => LocaleRoute,
 } as any)
+const FrenchAProposRoute = FrenchAProposRouteImport.update({
+  id: '/a-propos',
+  path: '/a-propos',
+  getParentRoute: () => FrenchRoute,
+} as any)
+const FrenchAvisRoute = FrenchAvisRouteImport.update({
+  id: '/avis',
+  path: '/avis',
+  getParentRoute: () => FrenchRoute,
+} as any)
+const FrenchContactRoute = FrenchContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => FrenchRoute,
+} as any)
+const FrenchCookiesRoute = FrenchCookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
+  getParentRoute: () => FrenchRoute,
+} as any)
+const FrenchDemanderUnDevisRoute = FrenchDemanderUnDevisRouteImport.update({
+  id: '/demander-un-devis',
+  path: '/demander-un-devis',
+  getParentRoute: () => FrenchRoute,
+} as any)
+const FrenchPrivacyRoute = FrenchPrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => FrenchRoute,
+} as any)
+const FrenchServicesRoute = FrenchServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => FrenchRoute,
+} as any)
+const FrenchSuivreMonColisRoute = FrenchSuivreMonColisRouteImport.update({
+  id: '/suivre-mon-colis',
+  path: '/suivre-mon-colis',
+  getParentRoute: () => FrenchRoute,
+} as any)
+const FrenchTermsRoute = FrenchTermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => FrenchRoute,
+} as any)
 const LocaleServicesServiceRoute = LocaleServicesServiceRouteImport.update({
   id: '/services_/$service',
   path: '/services/$service',
@@ -106,6 +166,11 @@ const AuthenticatedAdminDashboardRoute =
     path: '/admin/dashboard',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const FrenchServicesServiceRoute = FrenchServicesServiceRouteImport.update({
+  id: '/$service',
+  path: '/$service',
+  getParentRoute: () => FrenchServicesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -120,9 +185,19 @@ export interface FileRoutesByFullPath {
   '/$locale/demander-un-devis': typeof LocaleDemanderUnDevisRoute
   '/$locale/services': typeof LocaleServicesRoute
   '/$locale/suivre-mon-colis': typeof LocaleSuivreMonColisRoute
+  '/a-propos': typeof FrenchAProposRoute
+  '/avis': typeof FrenchAvisRoute
+  '/contact': typeof FrenchContactRoute
+  '/cookies': typeof FrenchCookiesRoute
+  '/demander-un-devis': typeof FrenchDemanderUnDevisRoute
+  '/privacy': typeof FrenchPrivacyRoute
+  '/services': typeof FrenchServicesRouteWithChildren
+  '/suivre-mon-colis': typeof FrenchSuivreMonColisRoute
+  '/terms': typeof FrenchTermsRoute
   '/$locale/': typeof LocaleIndexRoute
   '/$locale/services/$service': typeof LocaleServicesServiceRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/services/$service': typeof FrenchServicesServiceRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -136,15 +211,26 @@ export interface FileRoutesByTo {
   '/$locale/demander-un-devis': typeof LocaleDemanderUnDevisRoute
   '/$locale/services': typeof LocaleServicesRoute
   '/$locale/suivre-mon-colis': typeof LocaleSuivreMonColisRoute
+  '/a-propos': typeof FrenchAProposRoute
+  '/avis': typeof FrenchAvisRoute
+  '/contact': typeof FrenchContactRoute
+  '/cookies': typeof FrenchCookiesRoute
+  '/demander-un-devis': typeof FrenchDemanderUnDevisRoute
+  '/privacy': typeof FrenchPrivacyRoute
+  '/services': typeof FrenchServicesRouteWithChildren
+  '/suivre-mon-colis': typeof FrenchSuivreMonColisRoute
+  '/terms': typeof FrenchTermsRoute
   '/$locale': typeof LocaleIndexRoute
   '/$locale/services/$service': typeof LocaleServicesServiceRoute
   '/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/services/$service': typeof FrenchServicesServiceRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$locale': typeof LocaleRouteWithChildren
   '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/_french': typeof FrenchRouteWithChildren
   '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -155,9 +241,19 @@ export interface FileRoutesById {
   '/$locale/demander-un-devis': typeof LocaleDemanderUnDevisRoute
   '/$locale/services': typeof LocaleServicesRoute
   '/$locale/suivre-mon-colis': typeof LocaleSuivreMonColisRoute
+  '/_french/a-propos': typeof FrenchAProposRoute
+  '/_french/avis': typeof FrenchAvisRoute
+  '/_french/contact': typeof FrenchContactRoute
+  '/_french/cookies': typeof FrenchCookiesRoute
+  '/_french/demander-un-devis': typeof FrenchDemanderUnDevisRoute
+  '/_french/privacy': typeof FrenchPrivacyRoute
+  '/_french/services': typeof FrenchServicesRouteWithChildren
+  '/_french/suivre-mon-colis': typeof FrenchSuivreMonColisRoute
+  '/_french/terms': typeof FrenchTermsRoute
   '/$locale/': typeof LocaleIndexRoute
   '/$locale/services_/$service': typeof LocaleServicesServiceRoute
   '/_authenticated/admin/dashboard': typeof AuthenticatedAdminDashboardRoute
+  '/_french/services/$service': typeof FrenchServicesServiceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -174,9 +270,19 @@ export interface FileRouteTypes {
     | '/$locale/demander-un-devis'
     | '/$locale/services'
     | '/$locale/suivre-mon-colis'
+    | '/a-propos'
+    | '/avis'
+    | '/contact'
+    | '/cookies'
+    | '/demander-un-devis'
+    | '/privacy'
+    | '/services'
+    | '/suivre-mon-colis'
+    | '/terms'
     | '/$locale/'
     | '/$locale/services/$service'
     | '/admin/dashboard'
+    | '/services/$service'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -190,14 +296,25 @@ export interface FileRouteTypes {
     | '/$locale/demander-un-devis'
     | '/$locale/services'
     | '/$locale/suivre-mon-colis'
+    | '/a-propos'
+    | '/avis'
+    | '/contact'
+    | '/cookies'
+    | '/demander-un-devis'
+    | '/privacy'
+    | '/services'
+    | '/suivre-mon-colis'
+    | '/terms'
     | '/$locale'
     | '/$locale/services/$service'
     | '/admin/dashboard'
+    | '/services/$service'
   id:
     | '__root__'
     | '/'
     | '/$locale'
     | '/_authenticated'
+    | '/_french'
     | '/admin'
     | '/auth'
     | '/reset-password'
@@ -208,15 +325,26 @@ export interface FileRouteTypes {
     | '/$locale/demander-un-devis'
     | '/$locale/services'
     | '/$locale/suivre-mon-colis'
+    | '/_french/a-propos'
+    | '/_french/avis'
+    | '/_french/contact'
+    | '/_french/cookies'
+    | '/_french/demander-un-devis'
+    | '/_french/privacy'
+    | '/_french/services'
+    | '/_french/suivre-mon-colis'
+    | '/_french/terms'
     | '/$locale/'
     | '/$locale/services_/$service'
     | '/_authenticated/admin/dashboard'
+    | '/_french/services/$service'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LocaleRoute: typeof LocaleRouteWithChildren
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  FrenchRoute: typeof FrenchRouteWithChildren
   AdminRoute: typeof AdminRoute
   AuthRoute: typeof AuthRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -243,6 +371,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_french': {
+      id: '/_french'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof FrenchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -322,6 +457,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleSuivreMonColisRouteImport
       parentRoute: typeof LocaleRoute
     }
+    '/_french/a-propos': {
+      id: '/_french/a-propos'
+      path: '/a-propos'
+      fullPath: '/a-propos'
+      preLoaderRoute: typeof FrenchAProposRouteImport
+      parentRoute: typeof FrenchRoute
+    }
+    '/_french/avis': {
+      id: '/_french/avis'
+      path: '/avis'
+      fullPath: '/avis'
+      preLoaderRoute: typeof FrenchAvisRouteImport
+      parentRoute: typeof FrenchRoute
+    }
+    '/_french/contact': {
+      id: '/_french/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof FrenchContactRouteImport
+      parentRoute: typeof FrenchRoute
+    }
+    '/_french/cookies': {
+      id: '/_french/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof FrenchCookiesRouteImport
+      parentRoute: typeof FrenchRoute
+    }
+    '/_french/demander-un-devis': {
+      id: '/_french/demander-un-devis'
+      path: '/demander-un-devis'
+      fullPath: '/demander-un-devis'
+      preLoaderRoute: typeof FrenchDemanderUnDevisRouteImport
+      parentRoute: typeof FrenchRoute
+    }
+    '/_french/privacy': {
+      id: '/_french/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof FrenchPrivacyRouteImport
+      parentRoute: typeof FrenchRoute
+    }
+    '/_french/services': {
+      id: '/_french/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof FrenchServicesRouteImport
+      parentRoute: typeof FrenchRoute
+    }
+    '/_french/suivre-mon-colis': {
+      id: '/_french/suivre-mon-colis'
+      path: '/suivre-mon-colis'
+      fullPath: '/suivre-mon-colis'
+      preLoaderRoute: typeof FrenchSuivreMonColisRouteImport
+      parentRoute: typeof FrenchRoute
+    }
+    '/_french/terms': {
+      id: '/_french/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof FrenchTermsRouteImport
+      parentRoute: typeof FrenchRoute
+    }
     '/$locale/services_/$service': {
       id: '/$locale/services_/$service'
       path: '/services/$service'
@@ -335,6 +533,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/dashboard'
       preLoaderRoute: typeof AuthenticatedAdminDashboardRouteImport
       parentRoute: typeof AuthenticatedRoute
+    }
+    '/_french/services/$service': {
+      id: '/_french/services/$service'
+      path: '/$service'
+      fullPath: '/services/$service'
+      preLoaderRoute: typeof FrenchServicesServiceRouteImport
+      parentRoute: typeof FrenchServicesRoute
     }
   }
 }
@@ -378,10 +583,50 @@ const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
   AuthenticatedRouteChildren,
 )
 
+interface FrenchServicesRouteChildren {
+  FrenchServicesServiceRoute: typeof FrenchServicesServiceRoute
+}
+
+const FrenchServicesRouteChildren: FrenchServicesRouteChildren = {
+  FrenchServicesServiceRoute: FrenchServicesServiceRoute,
+}
+
+const FrenchServicesRouteWithChildren = FrenchServicesRoute._addFileChildren(
+  FrenchServicesRouteChildren,
+)
+
+interface FrenchRouteChildren {
+  FrenchAProposRoute: typeof FrenchAProposRoute
+  FrenchAvisRoute: typeof FrenchAvisRoute
+  FrenchContactRoute: typeof FrenchContactRoute
+  FrenchCookiesRoute: typeof FrenchCookiesRoute
+  FrenchDemanderUnDevisRoute: typeof FrenchDemanderUnDevisRoute
+  FrenchPrivacyRoute: typeof FrenchPrivacyRoute
+  FrenchServicesRoute: typeof FrenchServicesRouteWithChildren
+  FrenchSuivreMonColisRoute: typeof FrenchSuivreMonColisRoute
+  FrenchTermsRoute: typeof FrenchTermsRoute
+}
+
+const FrenchRouteChildren: FrenchRouteChildren = {
+  FrenchAProposRoute: FrenchAProposRoute,
+  FrenchAvisRoute: FrenchAvisRoute,
+  FrenchContactRoute: FrenchContactRoute,
+  FrenchCookiesRoute: FrenchCookiesRoute,
+  FrenchDemanderUnDevisRoute: FrenchDemanderUnDevisRoute,
+  FrenchPrivacyRoute: FrenchPrivacyRoute,
+  FrenchServicesRoute: FrenchServicesRouteWithChildren,
+  FrenchSuivreMonColisRoute: FrenchSuivreMonColisRoute,
+  FrenchTermsRoute: FrenchTermsRoute,
+}
+
+const FrenchRouteWithChildren =
+  FrenchRoute._addFileChildren(FrenchRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LocaleRoute: LocaleRouteWithChildren,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  FrenchRoute: FrenchRouteWithChildren,
   AdminRoute: AdminRoute,
   AuthRoute: AuthRoute,
   ResetPasswordRoute: ResetPasswordRoute,

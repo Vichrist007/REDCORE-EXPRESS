@@ -136,9 +136,7 @@ const server = createServer(async (incoming, outgoing) => {
 });
 
 const port = Number(process.env.PORT ?? 3000);
-server.listen(port, "0.0.0.0", () => {
-  console.log(`REDCORE EXPRESS listening on port ${port}`);
-});
+server.listen(port, "0.0.0.0");
 
 server.on("error", (error) => {
   console.error("Unable to start REDCORE EXPRESS:", error);

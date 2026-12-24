@@ -33,17 +33,8 @@ export const submitEnquiry = createServerFn({ method: "POST" })
     const request = getRequest();
     const origin = request.headers.get("origin");
     const requestUrl = new URL(request.url);
-    if (origin && origin !== requestUrl.origin) {
-      console.warn("Enquiry rejected: origin mismatch", {
-        origin,
-        requestOrigin: requestUrl.origin,
-      });
-      return { ok: false };
-    }
-    if (!pruneChallenge(data.challenge)) {
-      console.warn("Enquiry rejected: invalid or expired challenge");
-      return { ok: false };
-    }
+    if (origin && origin !== requestUrl.origin) return { ok: false };
+    if (!pruneChallenge(data.challenge)) return { ok: false };
     const clientKey =
       request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
       request.headers.get("x-real-ip")?.trim() ||
@@ -53,10 +44,7 @@ export const submitEnquiry = createServerFn({ method: "POST" })
     if (!current || current.expiresAt <= now) {
       requestCounts.set(clientKey, { count: 1, expiresAt: now + RATE_LIMIT_WINDOW_MS });
     } else {
-      if (current.count >= MAX_REQUESTS_PER_WINDOW) {
-        console.warn("Enquiry rejected: rate limit exceeded");
-        return { ok: false };
-      }
+      if (current.count >= MAX_REQUESTS_PER_WINDOW) return { ok: false };
       current.count++;
     }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -91,7 +79,7 @@ export const submitEnquiry = createServerFn({ method: "POST" })
         ? await supabaseAdmin.from("contact_messages").insert(contact)
         : await supabaseAdmin.from("quote_requests").insert(quote);
     if (error) {
-      console.error("Enquiry save failed", { code: error.code, message: error.message });
+      console.error("Enquiry save failed", error.code);
       return { ok: false };
     }
     const resendApiKey = process.env["RESEND_API_KEY"]?.trim();
