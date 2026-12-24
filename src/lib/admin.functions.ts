@@ -226,8 +226,15 @@ export const writeAdmin = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const c = context.supabase;
     const role = await c.rpc("has_role", { _user_id: context.userId, _role: "admin" });
-    if (role.error || !role.data) throw new Error("Forbidden");
-    let result: { error: { message: string } | null; data?: unknown } | undefined;
+    if (role.error) {
+      console.error("Admin role check failed", {
+        code: role.error.code,
+        message: role.error.message,
+      });
+      throw new Error("Forbidden");
+    }
+    if (!role.data) throw new Error("Forbidden");
+    let result: { error: { code?: string; message: string } | null; data?: unknown } | undefined;
     switch (data.action) {
       case "inviteAdmin": {
         const { getRequest } = await import("@tanstack/react-start/server");
@@ -356,6 +363,12 @@ export const writeAdmin = createServerFn({ method: "POST" })
         break;
     }
     if (!result) throw new Error("Action failed");
-    if (result.error) throw new Error("Save failed");
+    if (result.error) {
+      console.error(`Admin action failed (${data.action})`, {
+        code: result.error.code,
+        message: result.error.message,
+      });
+      throw new Error("Save failed");
+    }
     return { ok: true, data: result.data ?? null };
   });
