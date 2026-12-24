@@ -1,0 +1,4 @@
+---
+deployment:
+  tasks:
+    - /bin/bash -lc 'source /home/kahe3061/nodevenv/redcoreexpress-git/22/bin/activate && cd /home/kahe3061/redcoreexpress-git && npm install --include=dev --package-lock=false && npm run build && mkdir -p tmp && touch tmp/restart.txt'
