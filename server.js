@@ -82,8 +82,14 @@ async function serveStaticFile(pathname, method, outgoing) {
 const server = createServer(async (incoming, outgoing) => {
   try {
     const host = incoming.headers.host ?? "localhost";
-    const forwardedProto = incoming.headers["x-forwarded-proto"];
-    const protocol = incoming.socket.encrypted || forwardedProto === "https" ? "https" : "http";
+    const forwardedProtoHeader = incoming.headers["x-forwarded-proto"];
+    const forwardedProto = Array.isArray(forwardedProtoHeader)
+      ? forwardedProtoHeader[0]
+      : forwardedProtoHeader;
+    const protocol =
+      incoming.socket.encrypted || forwardedProto?.split(",")[0]?.trim().toLowerCase() === "https"
+        ? "https"
+        : "http";
     const url = new URL(incoming.url ?? "/", `${protocol}://${host}`);
     const method = incoming.method ?? "GET";
     if (await serveStaticFile(url.pathname, method, outgoing)) return;
