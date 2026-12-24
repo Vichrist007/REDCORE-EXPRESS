@@ -1,0 +1,13 @@
+# REDCORE EXPRESS
+- [x] Public pages, French-first six-language navigation and premium imagery
+- [x] Secure Cloud data, administrator profiles and authentication
+- [x] Shipment creation, unique codes, append-only history and public tracking
+- [x] Quote/contact forms and administrator customer and enquiry management
+- [x] Website settings, notification records and localized metadata
+- [x] Verify public flows, permissions, translations and mobile layout
+- [ ] Official company contact details — awaiting owner
+- [x] First administrator sacramentoaaron21@gmail.com — invitation accepted; admin role verified
+- [ ] Administrator completes invitation and password setup — awaiting inbox action
+- [ ] Customer shipment emails — waiting for a verified sender domain
+- [ ] Legal text — awaiting official privacy, terms and cookie documents
+- [ ] Sitemap — awaiting published website address
